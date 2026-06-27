@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>কৃষি সাথী — মোবাইল অ্যাপ</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Google Font (Bangla friendly) -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== ROOT ===== */
+        :root {
+            --green: #2E7D32;
+            --green-light: #4CAF50;
+            --green-dark: #1b5e20;
+            --gold: #F9A825;
+            --cream: #f5faf5;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.08);
+            --radius: 24px;
+            --radius-sm: 16px;
+            --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--cream);
+            padding: 0 0 80px 0;
+            padding-top: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+            height: 3px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--green-light);
+            border-radius: 10px;
+        }
+
+        /* ============================================================= */
+        /* ===== BOTTOM RIGHT NAVIGATION ================================ */
+        /* ============================================================= */
+        .bottom-nav-app {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            z-index: 1060;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .bottom-nav-app .nav-toggle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            box-shadow: 0 6px 24px rgba(46, 125, 50, 0.40);
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .bottom-nav-app .nav-toggle:hover {
+            transform: scale(1.05);
+            background: var(--green-dark);
+        }
+        .bottom-nav-app .nav-toggle i {
+            transition: var(--transition);
+        }
+        .bottom-nav-app .nav-toggle.active i {
+            transform: rotate(90deg);
+        }
+
+        .bottom-nav-app .nav-menu {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius-sm);
+            padding: 12px 0;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(46, 125, 50, 0.08);
+            min-width: 160px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.25s ease;
+        }
+        .bottom-nav-app .nav-menu.open {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .bottom-nav-app .nav-menu a {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e3a2f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        .bottom-nav-app .nav-menu a i {
+            width: 22px;
+            text-align: center;
+            color: var(--green);
+            font-size: 16px;
+        }
+        .bottom-nav-app .nav-menu a:hover,
+        .bottom-nav-app .nav-menu a.active {
+            background: rgba(46, 125, 50, 0.06);
+            border-left-color: var(--green);
+            color: var(--green);
+        }
+        .bottom-nav-app .nav-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* ============================================================= */
+        /* ===== CONTAINER ============================================== */
+        /* ============================================================= */
+        .container-app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        /* ============================================================= */
+        /* ===== HERO SLIDESHOW ========================================= */
+        /* ============================================================= */
+        .hero-slide {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin: 14px 0 12px 0;
+        }
+
+        .hero-slide .carousel-item {
+            height: 42vh;
+            min-height: 220px;
+            max-height: 380px;
+            background-size: cover;
+            background-position: center 30%;
+            position: relative;
+        }
+
+        .hero-slide .carousel-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 70%, rgba(0, 0, 0, 0.45) 100%);
+            z-index: 1;
+        }
+
+        .hero-slide .carousel-caption {
+            z-index: 3;
+            bottom: 14%;
+            left: 0;
+            right: 0;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .hero-slide .carousel-caption h1 {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            max-width: 90%;
+        }
+        .hero-slide .carousel-caption h1 .highlight {
+            color: var(--gold);
+            background: linear-gradient(120deg, var(--gold), #FFD54F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        .hero-slide .carousel-caption p {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.92;
+            max-width: 90%;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-top: 2px;
+        }
+
+        .hero-slide .carousel-caption .btn-group {
+            margin-top: 10px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .hero-slide .carousel-caption .btn {
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 12px;
+            border: none;
+            transition: var(--transition);
+        }
+        .btn-primary-app {
+            background: var(--green);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+        }
+        .btn-primary-app:hover {
+            background: var(--green-dark);
+            transform: scale(1.02);
+        }
+        .btn-outline-app {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            color: #fff;
+        }
+        .btn-outline-app:hover {
+            background: #fff;
+            color: var(--green);
+        }
+
+        .hero-slide .carousel-indicators {
+            bottom: 10px;
+        }
+        .hero-slide .carousel-indicators button {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            background: transparent;
+            margin: 0 4px;
+        }
+        .hero-slide .carousel-indicators button.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: scale(1.15);
+        }
+
+        /* ============================================================= */
+        /* ===== SECTION TITLES ========================================= */
+        /* ============================================================= */
+        .section-title-app {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--green);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.3px;
+        }
+        .section-title-app i {
+            color: var(--gold);
+            font-size: 19px;
+        }
+        .section-title-app::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--green-light), transparent);
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        /* ============================================================= */
+        /* ===== WEATHER CARD =========================================== */
+        /* ============================================================= */
+        .weather-card-app {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(46, 125, 50, 0.06);
+            margin-bottom: 12px;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+        .weather-grid .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #7a8f7a;
+            font-weight: 600;
+        }
+        .weather-grid .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e3a2f;
+            line-height: 1.2;
+        }
+        .weather-grid .stat-value small {
+            font-size: 11px;
+            font-weight: 400;
+            color: #6a7f6a;
+        }
+
+        /* ============================================================= */
+        /* ===== GOOGLE SEARCH + VOICE (NEW) =========================== */
+        /* ============================================================= */
+        .search-box-app {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(46, 125, 50, 0.05);
+            margin-bottom: 12px;
+        }
+
+        .search-box-app .search-label {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .search-box-app .search-input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box-app .search-input-group input {
+            flex: 1;
+            min-width: 140px;
+            border-radius: 40px;
+            border: 1.5px solid #e2ede2;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            background: #fafcfa;
+            transition: var(--transition);
+        }
+        .search-box-app .search-input-group input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+            outline: none;
+        }
+
+        .search-box-app .search-input-group .btn-voice {
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            background: var(--gold);
+            color: #1e3a2f;
+            border: none;
+            font-size: 18px;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .search-box-app .search-input-group .btn-voice:hover {
+            transform: scale(1.05);
+            background: #F9A825;
+        }
+        .search-box-app .search-input-group .btn-voice.listening {
+            background: #e53935;
+            color: #fff;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .search-box-app .search-input-group .btn-search-google {
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            white-space: nowrap;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .search-box-app .search-input-group .btn-search-google:hover {
+            background: var(--green-dark);
+            transform: scale(1.02);
+        }
+
+        .search-box-app .voice-status {
+            font-size: 12px;
+            color: #6a7f6a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #f0f7f0;
+            display: inline-block;
+            min-height: 24px;
+        }
+
+        /* ============================================================= */
+        /* ===== LOCATION SELECTOR ====================================== */
+        /* ============================================================= */
+        .location-box {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(46, 125, 50, 0.05);
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .location-box .location-label {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .location-box .form-select-sm-app {
+            flex: 1;
+            min-width: 120px;
+            border-radius: 40px;
+            border: 1.5px solid #e2ede2;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            background-color: #fafcfa;
+        }
+        .location-box .form-select-sm-app:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+        }
+        .location-box .btn-location {
+            border-radius: 40px;
+            padding: 7px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            white-space: nowrap;
+        }
+        .location-box .btn-location:hover {
+            background: var(--green-dark);
+        }
+
+        /* ============================================================= */
+        /* ===== SERVICE GRID =========================================== */
+        /* ============================================================= */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .service-card-app {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px 6px 12px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(46, 125, 50, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .service-card-app:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            color: inherit;
+        }
+        .service-card-app i {
+            font-size: 28px;
+            color: var(--green);
+            background: rgba(46, 125, 50, 0.08);
+            padding: 10px;
+            border-radius: 50%;
+            margin-bottom: 6px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .service-card-app:hover i {
+            background: var(--green);
+            color: #fff;
+        }
+        .service-card-app h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e3a2f;
+            margin-bottom: 2px;
+        }
+        .service-card-app p {
+            font-size: 11px;
+            color: #6a7f6a;
+            margin-bottom: 0;
+            line-height: 1.3;
+        }
+
+        /* ============================================================= */
+        /* ===== DISEASE SECTION ======================================== */
+        /* ============================================================= */
+        .disease-card-app {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--green);
+            margin-bottom: 14px;
+        }
+
+        .disease-card-app .form-label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e3a2f;
+            margin-bottom: 3px;
+        }
+        .disease-card-app .form-control {
+            border-radius: 14px;
+            border: 1.5px solid #e2ede2;
+            padding: 9px 14px;
+            font-size: 13px;
+            background: #fafcfa;
+        }
+        .disease-card-app .form-control:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.10);
+        }
+
+        .btn-whatsapp-app {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 700;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-whatsapp-app:hover {
+            background: #1da85c;
+            transform: scale(1.01);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.30);
+        }
+        .btn-whatsapp-app i {
+            font-size: 20px;
+        }
+
+        .disease-note-app {
+            background: #f4fcf4;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #1e4a2a;
+            border: 1px dashed #b8d9b8;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 12px;
+        }
+        .disease-note-app i {
+            color: var(--green);
+            font-size: 16px;
+            margin-top: 2px;
+        }
+
+        /* ============================================================= */
+        /* ===== FOOTER ================================================= */
+        /* ============================================================= */
+        .footer-app {
+            background: var(--green-dark);
+            color: #fff;
+            border-radius: var(--radius) var(--radius) 0 0;
+            padding: 22px 18px 18px;
+            text-align: center;
+            margin-top: 18px;
+        }
+        .footer-app h5 {
+            font-weight: 800;
+            font-size: 20px;
+        }
+        .footer-app h5 i {
+            color: var(--gold);
+        }
+        .footer-app p {
+            opacity: 0.8;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+        .footer-app .social-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            margin: 0 6px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .footer-app .social-links a:hover {
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ============================================================= */
+        /* ===== RESPONSIVE ============================================= */
+        /* ============================================================= */
+        @media (max-width: 480px) {
+            body {
+                padding-bottom: 72px;
+            }
+            .bottom-nav-app .nav-toggle {
+                width: 52px;
+                height: 52px;
+                font-size: 22px;
+            }
+            .bottom-nav-app .nav-menu {
+                min-width: 140px;
+                padding: 8px 0;
+            }
+            .bottom-nav-app .nav-menu a {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            .hero-slide .carousel-item {
+                height: 34vh;
+                min-height: 180px;
+            }
+            .hero-slide .carousel-caption h1 {
+                font-size: 20px;
+            }
+            .hero-slide .carousel-caption p {
+                font-size: 12px;
+            }
+            .hero-slide .carousel-caption .btn {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+            .weather-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px 4px;
+            }
+            .weather-grid .stat-value {
+                font-size: 14px;
+            }
+            .service-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+            .service-card-app {
+                padding: 12px 4px 8px;
+            }
+            .service-card-app i {
+                font-size: 22px;
+                padding: 8px;
+            }
+            .service-card-app h5 {
+                font-size: 12px;
+            }
+            .service-card-app p {
+                font-size: 10px;
+            }
+            .location-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .location-box .form-select-sm-app {
+                min-width: unset;
+            }
+            .section-title-app {
+                font-size: 17px;
+            }
+            .disease-card-app {
+                padding: 14px 12px;
+            }
+            .btn-whatsapp-app {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            .search-box-app .search-input-group input {
+                min-width: 100px;
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+            .search-box-app .search-input-group .btn-search-google {
+                font-size: 12px;
+                padding: 8px 14px;
+            }
+            .search-box-app .search-input-group .btn-voice {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .hero-slide .carousel-item {
+                height: 40vh;
+                min-height: 220px;
+            }
+            .hero-slide .carousel-caption h1 {
+                font-size: 26px;
+            }
+            .weather-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .badge-app {
+            background: var(--gold);
+            color: #1e3a2f;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================= -->
+    <!-- ===== BOTTOM RIGHT NAVIGATION ================================ -->
+    <!-- ============================================================= -->
+    <div class="bottom-nav-app" id="bottomNav">
+        <div class="nav-menu" id="navMenu">
+            <a href="#" class="active"><i class="fas fa-home"></i> হোম</a>
+            <a href="#weatherSection"><i class="fas fa-cloud-sun"></i> আবহাওয়া</a>
+            <a href="#searchSection"><i class="fas fa-search"></i> অনুসন্ধান</a>
+            <a href="#servicesSection"><i class="fas fa-crown"></i> সেবা</a>
+            <a href="#diseaseSection"><i class="fas fa-bug"></i> রোগ</a>
+            <a href="#"><i class="fas fa-user"></i> প্রোফাইল</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- ===== HERO SLIDESHOW ========================================= -->
+    <!-- ============================================================= -->
+    <div class="container-app">
+        <div id="heroApp" class="carousel slide hero-slide" data-bs-ride="carousel" data-bs-interval="5000">
+
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroApp" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroApp" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroApp" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1592982537447-6f2a6a0c7f1c?w=600&q=80');">
+                    <div class="carousel-caption">
+                        <h1>চাষির পাশে <span class="highlight">প্রযুক্তি</span></h1>
+                        <p>আবহাওয়া, রোগ নির্ণয়, ফসল পরিকল্পনা</p>
+                        <div class="btn-group">
+                            <button class="btn btn-primary-app" onclick="getCurrentLocation()"><i class="fas fa-location-dot"></i> লোকেশন</button>
+                            <button class="btn btn-outline-app" onclick="getCurrentLocation()"><i class="fas fa-cloud-sun"></i> আবহাওয়া</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&q=80');">
+                    <div class="carousel-caption">
+                        <h1>স্মার্ট <span class="highlight">চাষাবাদ</span></h1>
+                        <p>আধুনিক কৃষি প্রযুক্তি আপনার হাতে</p>
+                        <div class="btn-group">
+                            <button class="btn btn-primary-app" onclick="document.getElementById('diseaseSection').scrollIntoView({behavior:'smooth'})"><i class="fas fa-bug"></i> রোগের ছবি</button>
+                            <button class="btn btn-outline-app" href="#servicesSection"><i class="fas fa-seedling"></i> ফসল পরামর্শ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1589923188900-85dae523342b?w=600&q=80');">
+                    <div class="carousel-caption">
+                        <h1>আপনার ফসলের <span class="highlight">সুরক্ষা</span></h1>
+                        <p>রোগ শনাক্তকরণ ও ব্যবস্থাপনা</p>
+                        <div class="btn-group">
+                            <button class="btn btn-primary-app" onclick="document.getElementById('diseaseSection').scrollIntoView({behavior:'smooth'})"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                            <button class="btn btn-outline-app" href="#servicesSection"><i class="fas fa-info-circle"></i> জানুন</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroApp" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroApp" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ===== WEATHER CARD =========================================== -->
+        <!-- ============================================================= -->
+        <div id="weatherSection" class="weather-card-app">
+            <div class="weather-grid">
+                <div>
+                    <div class="stat-label"><i class="fas fa-map-pin"></i> লোকেশন</div>
+                    <div class="stat-value" id="location">নির্বাচন</div>
+                </div>
+                <div>
+                    <div class="stat-label"><i class="fas fa-temperature-high"></i> তাপ</div>
+                    <div class="stat-value" id="temp">-- <small>°C</small></div>
+                </div>
+                <div>
+                    <div class="stat-label"><i class="fas fa-droplet"></i> আর্দ্রতা</div>
+                    <div class="stat-value" id="humidity">-- <small>%</small></div>
+                </div>
+                <div>
+                    <div class="stat-label"><i class="fas fa-wind"></i> বাতাস</div>
+                    <div class="stat-value" id="wind">-- <small>km/h</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ===== GOOGLE SEARCH + VOICE (NEW) =========================== -->
+        <!-- ============================================================= -->
+        <div id="searchSection" class="search-box-app">
+            <div class="search-label">
+                <i class="fas fa-search"></i> আবহাওয়া অনুসন্ধান
+                <span class="badge-app">ভয়েস</span>
+            </div>
+
+            <div class="search-input-group">
+                <input type="text" id="searchInput" placeholder="যেমন: ঢাকার আবহাওয়া, কলকাতার তাপমাত্রা" />
+                <button class="btn-voice" id="voiceBtn" title="ভয়েস টাইপিং">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="btn-search-google" id="searchGoogleBtn">
+                    <i class="fab fa-google"></i> সার্চ
+                </button>
+            </div>
+
+            <div class="voice-status" id="voiceStatus">🎤 ভয়েস দিয়ে বলুন (যেমন: "ঢাকার আবহাওয়া")</div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ===== LOCATION SELECTOR ====================================== -->
+        <!-- ============================================================= -->
+        <div class="location-box">
+            <span class="location-label"><i class="fas fa-location-dot"></i> জেলা</span>
+            <select id="citySelect" class="form-select-sm-app">
+                <option value="">নির্বাচন</option>
+                <option value="22.4254,87.3199">মেদিনীপুর</option>
+                <option value="22.0574,87.6770">কেশিয়ারী</option>
+                <option value="26.7271,88.3953">শিলিগুড়ি</option>
+                <option value="22.5726,88.3639">কলকাতা</option>
+                <option value="23.3441,85.3096">রাঁচি</option>
+                <option value="20.2961,85.8245">ভুবনেশ্বর</option>
+            </select>
+            <button class="btn-location" onclick="getSelectedWeather()"><i class="fas fa-cloud-sun"></i> দেখুন</button>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ===== SERVICES (expanded, clickable links) ================== -->
+        <!-- ============================================================= -->
+        <div id="servicesSection">
+            <div class="section-title-app"><i class="fas fa-crown"></i> আমাদের সেবা</div>
+            <div class="service-grid">
+
+                <a href="weather-page.html" class="service-card-app" target="_blank">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h5>আবহাওয়া</h5>
+                    <p>লাইভ তথ্য</p>
+                </a>
+
+                <a href="crop-planning.html" class="service-card-app" target="_blank">
+                    <i class="fas fa-seedling"></i>
+                    <h5>ফসল পরিকল্পনা</h5>
+                    <p>মাসভিত্তিক</p>
+                </a>
+
+                <a href="disease-detection.html" class="service-card-app" target="_blank">
+                    <i class="fas fa-bug"></i>
+                    <h5>রোগ শনাক্ত</h5>
+                    <p>ছবি পাঠান</p>
+                </a>
+
+                <a href="pest-management.html" class="service-card-app" target="_blank">
+                    <i class="fas fa-skull"></i>
+                    <h5>কীটপতঙ্গ</h5>
+                    <p>দমন ব্যবস্থা</p>
+                </a>
+
+                <a href="fertilizer-guide.html" class="service-card-app" target="_blank">
+                    <i class="fas fa-flask"></i>
+                    <h5>সার ও পুষ্টি</h5>
+                    <p>মাটি পরীক্ষা</p>
+                </a>
+
+                <a href="market-price.html" class="service-card-app" target="_blank">
+                    <i class="fas fa-chart-line"></i>
+                    <h5>বাজার দর</h5>
+                    <p>দাম ও চাহিদা</p>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ===== DISEASE SECTION ======================================== -->
+        <!-- ============================================================= -->
+        <div id="diseaseSection">
+            <div class="section-title-app"><i class="fas fa-bug"></i> রোগের ছবি পাঠান</div>
+
+            <div class="disease-card-app">
+                <p style="font-size:14px; color:#1e4a2a; font-weight:500; margin-bottom:14px;">
+                    <i class="fas fa-hand-holding-heart" style="color:var(--green);"></i>
+                    আপনার ফসলের রোগের ছবি WhatsApp-এ পাঠান।
+                </p>
+
+                <form id="diseaseForm" onsubmit="sendWhatsApp(event)">
+
+                    <div class="mb-2">
+                        <label class="form-label"><i class="fas fa-user"></i> নাম</label>
+                        <input type="text" id="farmerName" class="form-control" placeholder="রহিম মিয়া" required />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label"><i class="fas fa-map-pin"></i> গ্রাম</label>
+                        <input type="text" id="farmerVillage" class="form-control" placeholder="চাঁদপুর" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fas fa-seedling"></i> ফসল</label>
+                        <input type="text" id="farmerCrop" class="form-control" placeholder="ধান, গম, আলু" required />
+                    </div>
+
+                    <button type="submit" class="btn-whatsapp-app">
+                        <i class="fab fa-whatsapp"></i> WhatsApp-এ সাহায্য
+                    </button>
+
+                    <div class="disease-note-app">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>কীভাবে:</strong> বাটনে ক্লিক → WhatsApp খুলবে → <strong>📷 Camera</strong> → ছবি তুলে Send করুন।
+                        </div>
+                    </div>
+
+                </form>
+
+                <div style="display:none;" id="whatsappNumber">+917865885382</div>
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- ===== FOOTER ================================================= -->
+        <!-- ============================================================= -->
+        <div class="footer-app">
+            <h5><i class="fas fa-leaf"></i> কৃষি সাথী</h5>
+            <p>চাষির পাশে প্রযুক্তির সাথে</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.10); width:40px; margin:14px auto;" />
+            <p style="font-size:12px; opacity:0.5;">&copy; ২০২৬ কৃষি সাথী</p>
+        </div>
+
+    </div>
+    <!-- ===== end container-app ===== -->
+
+
+    <!-- ============================================================= -->
+    <!-- ===== JAVASCRIPT ============================================= -->
+    <!-- ============================================================= -->
+    <script>
+        // ---------- BOTTOM NAV TOGGLE ----------
+        const toggleBtn = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        toggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            navMenu.classList.toggle('open');
+            toggleBtn.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('bottomNav');
+            if (!nav.contains(e.target)) {
+                navMenu.classList.remove('open');
+                toggleBtn.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('open');
+                toggleBtn.classList.remove('active');
+            });
+        });
+
+        // ---------- WEATHER ----------
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+                        loadWeather(lat, lon, "আমার লোকেশন");
+                    },
+                    function() {
+                        alert("লোকেশন অনুমতি দিন");
+                    }
+                );
+            }
+        }
+
+        function getSelectedWeather() {
+            let value = document.getElementById("citySelect").value;
+            if (!value) {
+                alert("একটি জেলা নির্বাচন করুন");
+                return;
+            }
+            let coords = value.split(",");
+            let lat = coords[0];
+            let lon = coords[1];
+            let locationName = document.getElementById("citySelect").options[
+                document.getElementById("citySelect").selectedIndex
+            ].text;
+            loadWeather(lat, lon, locationName);
+        }
+
+        function loadWeather(lat, lon, locationName) {
+            fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m`
+                )
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("location").innerHTML = locationName;
+                    document.getElementById("temp").innerHTML = data.current.temperature_2m + " <small>°C</small>";
+                    document.getElementById("humidity").innerHTML = data.current.relative_humidity_2m + " <small>%</small>";
+                    document.getElementById("wind").innerHTML = data.current.wind_speed_10m + " <small>km/h</small>";
+                })
+                .catch(error => {
+                    console.log(error);
+                    alert("Weather Load Failed");
+                });
+        }
+
+        // ---------- GOOGLE SEARCH + VOICE ----------
+        const searchInput = document.getElementById('searchInput');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const voiceStatus = document.getElementById('voiceStatus');
+        const searchGoogleBtn = document.getElementById('searchGoogleBtn');
+
+        // Voice Recognition
+        let recognition = null;
+        let isListening = false;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'bn-BD';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+
+            recognition.onstart = function() {
+                isListening = true;
+                voiceBtn.classList.add('listening');
+                voiceStatus.innerHTML = '🎤 শুনছি... বলুন (যেমন: "ঢাকার আবহাওয়া")';
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                voiceBtn.classList.remove('listening');
+                if (searchInput.value.trim() !== '') {
+                    voiceStatus.innerHTML = '✅ বলা হয়েছে: "' + searchInput.value + '"';
+                } else {
+                    voiceStatus.innerHTML = '🎤 ভয়েস দিয়ে বলুন (যেমন: "ঢাকার আবহাওয়া")';
+                }
+            };
+
+            recognition.onresult = function(event) {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        searchInput.value = transcript;
+                        voiceStatus.innerHTML = '✅ বলা হয়েছে: "' + transcript + '"';
+                        // Auto search after voice input
+                        performGoogleSearch(transcript);
+                    }
+                }
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Voice error:', event.error);
+                isListening = false;
+                voiceBtn.classList.remove('listening');
+                if (event.error === 'not-allowed') {
+                    voiceStatus.innerHTML = '⚠️ মাইক্রোফোন অনুমতি প্রয়োজন';
+                } else {
+                    voiceStatus.innerHTML = '⚠️ ভয়েস সমস্যা: ' + event.error;
+                }
+            };
+
+            voiceBtn.addEventListener('click', function() {
+                if (isListening) {
+                    recognition.stop();
+                    return;
+                }
+                try {
+                    recognition.start();
+                } catch (e) {
+                    console.log('Recognition already started');
+                }
+            });
+
+        } else {
+            voiceBtn.style.opacity = '0.5';
+            voiceBtn.title = 'ভয়েস সাপোর্ট নেই';
+            voiceStatus.innerHTML = '⚠️ আপনার ব্রাউজার ভয়েস সাপোর্ট করে না';
+        }
+
+        // Google Search function
+        function performGoogleSearch(query) {
+            if (!query || query.trim() === '') {
+                alert('দয়া করে একটি অনুসন্ধান শব্দ লিখুন বা ভয়েস দিয়ে বলুন');
+                return;
+            }
+            // Add "আবহাওয়া" if not already in query
+            let searchQuery = query.trim();
+            if (!searchQuery.includes('আবহাওয়া') && !searchQuery.includes('তাপমাত্রা') && !searchQuery.includes('weather')) {
+                searchQuery = searchQuery + ' আবহাওয়া';
+            }
+            // Open Google search in new tab
+            const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+            window.open(googleUrl, '_blank');
+            voiceStatus.innerHTML = '🔍 গুগলে খোঁজা হচ্ছে: "' + searchQuery + '"';
+        }
+
+        // Search button click
+        searchGoogleBtn.addEventListener('click', function() {
+            const query = searchInput.value.trim();
+            if (!query) {
+                alert('দয়া করে একটি অবস্থান লিখুন (যেমন: ঢাকা, কলকাতা)');
+                return;
+            }
+            performGoogleSearch(query);
+        });
+
+        // Enter key in search input
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (!query) {
+                    alert('দয়া করে একটি অবস্থান লিখুন');
+                    return;
+                }
+                performGoogleSearch(query);
+            }
+        });
+
+        // ---------- WHATSAPP DISEASE ----------
+        function sendWhatsApp(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("farmerName").value.trim();
+            const village = document.getElementById("farmerVillage").value.trim();
+            const crop = document.getElementById("farmerCrop").value.trim();
+
+            if (!name || !village || !crop) {
+                alert("দয়া করে নাম, গ্রাম ও ফসলের নাম পূরণ করুন।");
+                return;
+            }
+
+            const phone = document.getElementById("whatsappNumber").textContent.trim();
+            const message =
+                `🌾 *কৃষি সাথী - রোগের ছবি*\n\n` +
+                `👤 *নাম:* ${name}\n` +
+                `📍 *গ্রাম:* ${village}\n` +
+                `🌱 *ফসল:* ${crop}\n\n` +
+                `📸 দয়া করে রোগের ছবি পাঠান।`;
+
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${encoded}`, "_blank");
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>
